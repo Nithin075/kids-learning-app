@@ -16,13 +16,13 @@ export default function QuizPage() {
     { text: "What is 3 + 7?", options: [10, 11, 12], answer: 10 }
   ];
 
-  function speak(text) {
+  function speak(text : string) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.pitch = 1.2;
     window.speechSynthesis.speak(utterance);
   }
 
-  function checkAnswer(selectedOption) {
+  function checkAnswer(selectedOption : number) {
     if (selectedOption === questions[currentQuestion].answer) {
       const newScore = score + 1;
       setScore(newScore);
@@ -39,7 +39,7 @@ export default function QuizPage() {
           speak("You did it! Great job!");
           
           // Save score to local storage for the Stats page
-          localStorage.setItem('mathScore', newScore);
+          localStorage.setItem('mathScore', newScore.toString());
 
           // Fire Confetti!
           confetti({

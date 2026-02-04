@@ -14,7 +14,7 @@ export default function DiscoveryPage() {
     { name: "Penguin", emoji: "🐧", sound: "The Penguin waddles on ice!" },
   ];
 
-  function speak(text) {
+  function speak(text : string) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.pitch = 1.2;
     window.speechSynthesis.speak(utterance);
